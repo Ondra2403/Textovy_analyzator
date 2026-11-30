@@ -70,12 +70,19 @@ for slovo in vybrany_text.split():
     if slovo[0].isupper():
         velka_pismena += 1
     if slovo.isupper():
-         velka_slova += 1
+        velka_slova += 1
     if slovo.islower():
-         mala_pismena += 1
+        mala_pismena += 1
     if slovo.isnumeric():
         cisla += 1
         soucet_cisel += int(slovo)
+    if len(slovo) in pocet_znaku:
+        pocet_znaku[len(slovo)] += 1
+    else:
+        pocet_znaku[len(slovo)] = 1
+print("-" * 30)
+print("LEN", "|", "OCCURRENCES", "|", "NR.")
+print("-" * 30)
+for delka, pocet in sorted(pocet_znaku.items()):
 
-
-pocet_znaku[len(slovo)] += 1
+    print (" " * (3 - len(str(delka))) + str(delka), "|", "*" * pocet, "|", pocet)
